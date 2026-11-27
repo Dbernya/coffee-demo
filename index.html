@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Молочная пенка — кофейня</title>
+<meta name="description" content="Кофе и свежая выпечка навынос. Удобное меню, состав и КБЖУ, предзаказ к вашему приходу и бонусная программа.">
+<meta property="og:title" content="Молочная пенка — кофейня">
+<meta property="og:description" content="Кофе и свежая выпечка навынос. Закажите заранее и заберите без очереди.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2a1f18">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232a1f18'/%3E%3Cpath d='M16 24h24v12a12 12 0 0 1-24 0V24zm24 3h4a5 5 0 0 1 0 10h-4' fill='none' stroke='%23d4a870' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M22 14v5m10-5v5' stroke='%23d4a870' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;1,500&display=swap">
+<style>
+:root{
+  --dark:#2a1f18;--card:#3b2c22;--card2:#4a382c;--gold:#d4a870;--gold-ink:#2a1f18;
+  --sheet:#f6efe6;--field:#ebe0d2;--ink:#2a1f18;--muted:#8a7461;--line:#e0d1bd;
+  --shadow:rgba(40,25,15,.28);--lt:#f3e8da;--lm:#bba792;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--sheet:#221913;--field:#33271e;--ink:#f3e8da;--muted:#b8a28c;--line:#43342a;--shadow:rgba(0,0,0,.5);color-scheme:dark}
+}
+:root[data-theme="dark"]{--sheet:#221913;--field:#33271e;--ink:#f3e8da;--muted:#b8a28c;--line:#43342a;--shadow:rgba(0,0,0,.5);color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--dark);scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;background:var(--sheet);color:var(--ink);font-family:Onest,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{margin:0;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.hidden{display:none!important}
+.page{display:none}.page.on{display:block}
+.sub{color:var(--muted);margin:6px 0 0}
+/* controls */
+input,select,textarea{width:100%;padding:14px 16px;border-radius:12px;border:1px solid transparent;background:var(--field);color:var(--ink);font:inherit;font-size:16px}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none}
+label{display:block;font-size:.85rem;color:var(--muted);margin:14px 0 6px}
+.btn{display:inline-block;background:var(--gold);color:var(--gold-ink);border:0;border-radius:999px;padding:13px 26px;font-weight:700;text-decoration:none;text-align:center;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 20px var(--shadow)}
+.btn.ghost{background:var(--field);color:var(--ink)}
+.btn:disabled{opacity:.5;pointer-events:none}
+.opt{display:flex;gap:10px;align-items:flex-start;margin:10px 0;color:var(--ink);font-size:.9rem;line-height:1.4}
+.opt input{width:auto;margin-top:3px;flex:none}
+.msg{min-height:1.4em;margin-top:12px;font-size:.9rem;color:var(--gold)}
+.auth .msg,.sheet .msg{color:#b0703a}
+/* top */
+.burger{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;z-index:32;width:44px;height:44px;border:0;border-radius:50%;background:rgba(42,31,24,.72);backdrop-filter:blur(8px);display:grid;place-content:center;gap:5px;transition:transform .2s}
+.burger:hover{transform:scale(1.08)}
+.burger span{display:block;width:20px;height:2px;border-radius:2px;background:var(--lt)}
+.hero{background:var(--dark);color:var(--lt);padding:92px clamp(20px,6vw,64px) 70px;position:relative}
+.logo{position:absolute;top:28px;left:clamp(20px,6vw,64px);color:var(--lt);text-decoration:none;font-weight:800;max-width:calc(100% - 100px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hin{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+.tag{color:var(--gold);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.hero h1{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:clamp(2.5rem,8vw,4.8rem);color:var(--gold);line-height:1;margin:12px 0 16px;letter-spacing:0}
+.hero h1 em{display:block;font-style:italic}
+.hero p{color:#cdbba8;max-width:38ch;margin:0 0 24px}
+.pw{justify-self:center;text-align:center}
+.plate{width:min(70vw,280px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5e4737,#2f231b 72%);display:grid;place-items:center;font-size:6.5rem;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 10px rgba(255,255,255,.05);transition:opacity .5s,transform .5s}
+.plate.fade{opacity:0;transform:scale(.94)}
+.pn{margin-top:14px;color:var(--lm);font-size:.9rem;min-height:1.4em}
+.dots{display:flex;gap:8px;margin-top:26px}
+.dots i{width:7px;height:7px;border-radius:4px;background:#6b5646;transition:.3s}
+.dots i.on{background:var(--gold);width:22px}
+/* sheet */
+.sheet{background:var(--sheet);border-radius:28px 28px 0 0;margin-top:-34px;position:relative;padding:26px clamp(16px,5vw,56px) 130px}
+.sheet.h{padding-bottom:40px}
+.page.on .sheet{min-height:calc(100vh - 150px)}
+.in{max-width:1100px;margin:0 auto}
+.mh{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px;margin:28px 0 6px}
+.mh h2{font-size:2rem}
+.tabs{display:flex;gap:20px;overflow-x:auto;max-width:100%;padding-bottom:4px}
+.tb{background:none;border:0;color:var(--muted);padding:6px 2px;border-bottom:2px solid transparent;font-weight:500;white-space:nowrap;transition:color .2s,border-color .2s}
+.tb.on,.tb:hover{color:var(--ink);border-color:var(--gold)}
+#search{border-radius:999px;padding:15px 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;padding-top:16px}
+.item{background:var(--card);color:var(--lt);border-radius:22px;overflow:hidden;cursor:pointer;transition:transform .28s cubic-bezier(.3,1.5,.5,1),box-shadow .28s;will-change:transform}
+.item:hover{transform:translateY(-12px) scale(1.04);box-shadow:0 24px 36px var(--shadow)}
+.ph{height:150px;display:grid;place-items:center;font-size:3.6rem;background:linear-gradient(160deg,#5b4535,#3f2f24)}
+.ib{padding:14px 16px 16px}
+.item h3{font-size:1.02rem}
+.item p{margin:2px 0 12px;color:var(--lm);font-size:.85rem}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.price{font-weight:800;font-size:1.25rem}
+.add{width:38px;height:38px;border-radius:50%;border:0;background:var(--gold);color:var(--gold-ink);font-size:1.3rem;font-weight:700;transition:transform .2s;flex:none}
+.add:hover{transform:rotate(90deg)}
+.banner{display:flex;align-items:center;gap:16px;background:var(--dark);color:var(--lt);border-radius:22px;padding:18px 20px;margin-top:36px;flex-wrap:wrap}
+.av{width:56px;height:56px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-size:1.5rem;color:var(--gold);font-weight:800;flex:none}
+.banner .tx{flex:1;min-width:170px}.banner b{display:block}.banner small{color:var(--lm)}
+footer{background:var(--dark);color:var(--lm);text-align:center;padding:30px 18px 130px;font-size:.88rem}
+footer b{color:var(--lt)}
+footer a{color:var(--gold);text-decoration:none}
+footer a:hover{text-decoration:underline}
+.f-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:10px 0}
+/* tracker */
+.track{background:var(--dark);color:var(--lt);border-radius:22px;padding:20px;margin-bottom:22px}
+.trtop{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+.track small{color:var(--lm)}
+.clock{text-align:right}.clock span{display:block;font-size:2rem;font-weight:800;line-height:1;color:var(--gold)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 10px}
+.stp{display:flex;align-items:center;gap:8px;color:#8f7a68;font-size:.88rem;transition:color .3s}
+.stp i{width:14px;height:14px;border-radius:50%;border:2px solid #6b5646;flex:none;transition:.3s}
+.stp.done,.stp.act{color:var(--lt)}
+.stp.done i{background:var(--gold);border-color:var(--gold)}
+.stp.act i{border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,168,112,.25)}
+.bar{height:8px;background:var(--card2);border-radius:99px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;transition:width 1s linear}
+.trfoot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px;flex-wrap:wrap}
+.track .opt{margin:0;color:var(--lm);font-size:.82rem}
+.track .btn{padding:8px 18px;background:var(--card2);color:var(--lt)}
+/* bottom nav */
+.bnav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);width:min(440px,calc(100% - 28px));z-index:30;background:var(--sheet);border:1px solid var(--line);border-radius:28px;box-shadow:0 12px 36px var(--shadow);display:flex;justify-content:space-around;align-items:center;padding:8px 10px}
+.bn{background:none;border:0;display:grid;justify-items:center;gap:2px;color:var(--muted);font-size:.72rem;text-decoration:none;padding:6px 14px;font-weight:600;transition:color .2s}
+.bn.on,.bn:hover{color:var(--ink)}
+.bn svg,.cartbtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cartbtn{width:58px;height:58px;border-radius:50%;background:var(--dark);color:var(--gold);border:0;display:grid;place-items:center;position:relative;margin-top:-28px;box-shadow:0 8px 20px var(--shadow);animation:pop .35s cubic-bezier(.3,1.6,.5,1);flex:none}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.bump{animation:bump .4s}@keyframes bump{50%{transform:scale(1.14)}}
+.cartbtn span{position:absolute;top:-4px;right:-4px;background:var(--gold);color:var(--gold-ink);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:.75rem;font-weight:800}
+/* panel, drawer, modal */
+.veil{position:fixed;inset:0;background:rgba(30,18,10,.5);opacity:0;pointer-events:none;transition:opacity .3s;z-index:35}
+.veil.on{opacity:1;pointer-events:auto}
+.panel,.drawer{position:fixed;top:0;right:0;bottom:0;width:min(340px,88vw);z-index:45;background:var(--sheet);padding:calc(env(safe-area-inset-top,0px) + 24px) 22px calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(105%);transition:transform .4s cubic-bezier(.2,.8,.2,1);box-shadow:-12px 0 40px var(--shadow);display:flex;flex-direction:column}
+.panel.open,.drawer.open{transform:none}
+.drawer{width:min(400px,100vw)}
+.panel h3,.drawer h3{font-size:1.2rem;margin-bottom:16px}
+.panel a{display:block;background:var(--field);color:var(--ink);text-decoration:none;border-radius:14px;padding:15px 16px;margin-bottom:10px;font-weight:600;transition:transform .2s}
+.panel a:hover{transform:translateX(-5px)}
+.close{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;background:none;border:0;color:var(--muted);font-size:1.7rem;width:40px;height:40px;display:grid;place-items:center}
+.lines{flex:1;overflow:auto;margin:6px 0 14px}
+.line{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.line .e{font-size:1.7rem;background:var(--card);border-radius:12px;display:grid;place-items:center;height:48px}
+.qty{display:inline-flex;align-items:center;gap:8px}
+.qty button{width:32px;height:32px;border-radius:50%;border:0;background:var(--field);color:var(--ink)}
+.qty button:hover{background:var(--gold);color:var(--gold-ink)}
+.total{display:flex;justify-content:space-between;font-size:1.15rem;font-weight:700;margin-bottom:12px}
+.note{background:var(--field);border-radius:14px;padding:14px;font-size:.9rem;margin-bottom:12px}
+.note .btn{padding:10px 18px;margin:8px 8px 0 0;font-size:.88rem}
+#checkout{width:100%}
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(30,18,10,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+.modal.on{opacity:1;pointer-events:auto}
+.mbox{background:var(--sheet);border-radius:26px;width:min(500px,100%);max-height:90vh;overflow:auto;padding:22px;position:relative;transform:translateY(24px) scale(.97);transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
+.modal.on .mbox{transform:none}
+.mbox .ph{border-radius:18px;height:160px;margin-bottom:14px}
+.mbox h2{font-size:1.4rem;padding-right:32px}
+.nut{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.nut div{background:var(--field);border-radius:14px;padding:10px 4px;text-align:center}
+.nut b{display:block;font-size:1.1rem}.nut small{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 100px);transform:translate(-50%,30px);background:var(--gold);color:var(--gold-ink);font-weight:600;padding:11px 22px;border-radius:999px;opacity:0;transition:.3s;z-index:70;pointer-events:none;text-align:center;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* auth */
+.page.on.auth{display:grid;place-items:center;background:var(--dark);min-height:100vh;position:relative;overflow:hidden;padding:90px 16px 60px}
+.fl{position:absolute;inset:0;z-index:1;pointer-events:none}
+.tile{position:absolute;width:108px;padding:12px 8px;border-radius:20px;background:var(--card);color:var(--lt);text-align:center;font-size:.74rem;line-height:1.3;opacity:0;animation:tile 4.6s ease-in-out forwards}
+.tile b{display:block;font-size:2.3rem;margin-bottom:4px}.tile span{color:var(--gold);font-weight:700}
+@keyframes tile{0%{opacity:0;transform:translateY(16px) scale(.9)}20%{opacity:.95;transform:none}78%{opacity:.95;transform:translateY(-6px)}100%{opacity:0;transform:translateY(-16px) scale(.96)}}
+.acard{position:relative;z-index:2;background:var(--sheet);border-radius:26px;padding:30px 26px;width:min(420px,100%);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.acard h2{font-size:1.6rem}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--field);border-radius:999px;padding:4px;margin:18px 0 6px}
+.seg button{border:0;background:none;color:var(--muted);border-radius:999px;padding:10px;font-weight:600;transition:background .25s,color .25s}
+.seg button.on{background:var(--gold);color:var(--gold-ink)}
+.pw2{position:relative}.pw2 input{padding-right:84px}
+.pw2 button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--muted);font-size:.8rem;padding:8px}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;padding:0;margin-top:14px;font-size:.88rem;cursor:pointer}
+.acard .btn{width:100%;margin-top:18px}
+.back{position:absolute;top:30px;left:clamp(20px,6vw,64px);color:var(--gold);text-decoration:none;font-weight:600;z-index:3}
+/* inner pages */
+.phead{background:var(--dark);color:var(--lt);padding:96px clamp(20px,6vw,64px) 64px;position:relative}
+.phead .in{display:flex;align-items:center;gap:16px}
+.phead h1{font-size:1.7rem}.phead small{color:var(--lm)}
+.box{background:var(--field);border-radius:20px;padding:20px;margin:0 0 16px}
+.box h3{font-size:1.05rem;margin-bottom:10px}
+.cab{display:grid;gap:0}
+.bonus{background:var(--dark);color:var(--lt);border-radius:22px;padding:22px;margin-bottom:16px}
+.bonus .n{font-size:2.6rem;font-weight:800;color:var(--gold);line-height:1}
+.bonus small{color:var(--lm)}
+.ord{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.ord small{color:var(--muted)}
+.pay .btn{width:100%;margin-top:18px}
+.item{position:relative}.item.out{opacity:.55;cursor:default}.item.out:hover{transform:none;box-shadow:none}
+.stk{position:absolute;top:10px;left:10px;z-index:1;background:rgba(42,31,24,.85);color:var(--gold);font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px}
+.ph,.line .e,.thumb{background-size:cover;background-position:center}
+.tile b[style]{height:64px;border-radius:12px;background-size:cover;background-position:center}
+.add:disabled{opacity:.4;pointer-events:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.stats div{background:var(--dark);color:var(--lm);border-radius:16px;padding:14px;font-size:.82rem}
+.stats b{display:block;font-size:1.5rem;color:var(--gold)}
+.atabs{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.ord2{background:var(--field);border-radius:16px;padding:16px;margin-bottom:12px}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:700;background:var(--card2);color:var(--lt)}
+.badge.new{background:var(--gold);color:var(--gold-ink)}.badge.cancelled{background:#8a4b3a;color:#fff}.badge.ready{background:#6f8f5a;color:#fff}
+.btn.sm{padding:8px 14px;font-size:.82rem}
+.arow{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.thumb{width:56px;height:56px;border-radius:12px;background-color:var(--card);color:var(--lt);display:grid;place-items:center;font-size:1.6rem}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.fg .full{grid-column:1/-1}
+@media(max-width:520px){
+  .arow{grid-template-columns:48px 1fr}
+  .arow>div:last-child{grid-column:1/-1;grid-template-columns:repeat(3,1fr)!important;display:grid}
+  .fg{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+}
+@media(max-width:760px){
+  .hin{grid-template-columns:1fr}
+  .plate{font-size:5rem;width:200px}
+  .pw{justify-self:start;text-align:left}
+  .hero{padding-bottom:60px}
+  .nut b{font-size:1rem}
+  .steps{grid-template-columns:1fr;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.ac{position:relative}
+.aclist{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:var(--sheet);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px var(--shadow);max-height:270px;overflow:auto;list-style:none;margin:0;padding:6px}
+.aclist li{padding:11px 12px;border-radius:10px;cursor:pointer;font-size:.93rem;line-height:1.35;color:var(--ink)}
+.aclist li[role=option][aria-selected=true],.aclist li[role=option]:hover{background:var(--field)}
+.aclist .acnote{cursor:default;font-size:.72rem;color:var(--muted);padding:6px 12px 4px}
+</style>
+</head>
+<body>
+<button class="burger" id="burger" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+
+<!-- HOME -->
+<main id="p-home" class="page on">
+  <section class="hero">
+    <a class="logo" id="logoText" href="#home">Молочная пенка</a>
+    <div class="hin">
+      <div>
+        <div class="tag" id="heroTag">Кофейня · самовывоз</div>
+        <h1 id="heroTitle">Молочная <em>пенка</em></h1>
+        <p id="heroSub">Кофе и выпечка навынос. Закажите заранее и заберите без очереди.</p>
+        <a class="btn" href="#menu" data-go="menu">К меню</a>
+        <div class="dots" id="dots"></div>
+      </div>
+      <div class="pw"><div class="plate" id="plate"></div><div class="pn" id="pn"></div></div>
+    </div>
+  </section>
+  <section class="sheet h"><div class="in">
+    <div class="track hidden" id="track">
+      <div class="trtop"><div><b id="trTitle"></b><div><small id="trItems"></small></div></div><div class="clock"><span id="trTime"></span><small id="trLbl"></small></div></div>
+      <div class="steps"><div class="stp" id="s0"><i></i>В обработке</div><div class="stp" id="s1"><i></i>Готовится</div><div class="stp" id="s2"><i></i>Можно забирать</div></div>
+      <div class="bar"><span id="trBar"></span></div>
+      <div class="trfoot"><label class="opt" id="demoBox"><input type="checkbox" id="demo"> Демо: ускорить время</label><button class="btn" id="got">Заказ получен</button></div>
+    </div>
+    <input id="search" type="search" placeholder="Поиск по меню" aria-label="Поиск по меню">
+    <div class="mh" id="menu"><h2>Меню</h2><div class="tabs" id="chips"></div></div>
+    <p class="sub">Нажмите на позицию: состав и КБЖУ внутри.</p>
+    <div class="grid" id="grid"></div>
+    <div class="banner" id="banner"></div>
+  </div></section>
+  <footer id="about">
+    <b id="footTitle">О нас</b><br>
+    <span id="footText"></span>
+    <div class="f-links" id="footLinks"></div>
+    <div style="margin-top:8px"><button class="link" id="openPrivacy" style="color:var(--lm)">Политика конфиденциальности</button></div>
+    <small id="modeNote" style="display:block;margin-top:8px"></small>
+  </footer>
+</main>
+
+<!-- AUTH -->
+<main id="p-login" class="page auth">
+  <div class="fl" id="fl"></div>
+  <a class="back" href="#home">← На главную</a>
+  <div class="acard">
+    <h2 id="aT">Вход</h2><p class="sub" id="aS"></p>
+    <div class="seg" id="seg"><button id="tLogin" class="on">Вход</button><button id="tReg">Регистрация</button></div>
+    <div id="nameBox" class="hidden"><label for="fName">Имя</label><input id="fName" autocomplete="name" maxlength="40"></div>
+    <label for="fMail">Почта</label><input id="fMail" type="email" autocomplete="email" maxlength="80">
+    <div class="note hidden" id="resetNote" style="margin-top:12px"></div>
+    <div id="passBox"><label for="fPass" id="lblPass">Пароль</label>
+    <div class="pw2"><input id="fPass" type="password" autocomplete="current-password" maxlength="64"><button type="button" id="eye">Показать</button></div></div>
+    <label class="opt hidden" id="consent"><input type="checkbox" id="fOk"> <span>Согласен с <button type="button" class="link" id="regPrivacy" style="margin:0;display:inline;font-size:inherit">политикой конфиденциальности</button> и обработкой данных</span></label>
+    <button class="btn" id="submit">Войти</button>
+    <button class="link" id="forgot">Забыли пароль?</button>
+    <div class="msg" id="msg" role="status"></div>
+    <p class="sub" id="authModeNote" style="font-size:.78rem;margin-top:14px"></p>
+  </div>
+</main>
+
+<!-- CABINET -->
+<main id="p-cabinet" class="page">
+  <div class="phead"><a class="back" href="#home">← На главную</a><div class="in"><div class="av" id="cAv"></div><div><h1 id="cName"></h1><small id="cMail"></small></div></div></div>
+  <section class="sheet"><div class="in cab">
+    <div class="bonus"><small>Бонусные баллы</small><div class="n" id="pts">0</div><small id="lvl"></small><div class="bar" style="margin-top:14px"><span id="lvBar"></span></div><small id="cashbackNote" style="display:block;margin-top:10px"></small></div>
+    <div class="box"><h3>Адрес</h3><input id="addr" placeholder="Начните вводить: город, улица, дом" autocomplete="off" maxlength="150"><p class="sub" id="addrNow"></p><button class="btn" id="saveAddr" style="margin-top:12px">Сохранить адрес</button></div>
+    <div class="box"><h3>Профиль</h3><label for="pName" style="margin-top:0">Имя</label><input id="pName" autocomplete="name" maxlength="40"><button class="btn" id="saveName" style="margin-top:12px">Сохранить имя</button></div>
+    <div class="box"><h3>Последние заказы</h3><div id="orders"></div></div>
+    <button class="btn ghost" id="logout">Выйти из аккаунта</button>
+  </div></section>
+</main>
+
+<!-- CHECKOUT -->
+<main id="p-pay" class="page">
+  <div class="phead"><a class="back" href="#home">← В меню</a><div class="in"><h1>Оформление заказа</h1></div></div>
+  <section class="sheet"><div class="in pay" style="max-width:520px">
+    <div class="box" id="sum"></div>
+    <div class="box" id="payForm"></div>
+    <div class="box hidden" id="done"></div>
+  </div></section>
+</main>
+
+<!-- OWNER PANEL -->
+<main id="p-admin" class="page">
+  <div class="phead"><a class="back" href="#home">← На сайт</a><div class="in"><h1>Панель владельца</h1></div></div>
+  <section class="sheet"><div class="in">
+    <div class="note hidden" id="adminGate"></div>
+    <div id="adminUI" class="hidden">
+      <div class="stats"><div><b id="stN">0</b>заказов сегодня</div><div><b id="stR">0 ₽</b>выручка за сегодня</div><div><b id="stA">0</b>в работе</div></div>
+      <div class="atabs"><button class="btn sm" id="tOrd">Заказы</button><button class="btn sm ghost" id="tMenu">Меню и склад</button></div>
+      <div id="vOrd"><div class="tabs" style="margin-bottom:14px"><button class="tb on" id="fAct">Активные</button><button class="tb" id="fAll">Все</button></div><div id="ordList"></div></div>
+      <div id="vMenu" class="hidden"><div class="row" style="margin-bottom:12px"><b>Позиции меню</b><button class="btn sm" id="addDish">+ Добавить блюдо</button></div>
+        <div class="note hidden" id="seedBox">Меню в базе пока пустое: посетители видят стартовый набор. Загрузите его в базу, чтобы менять фото, цены и остатки.<br><button class="btn sm" id="seed" style="margin-top:10px">Загрузить стартовое меню</button></div>
+        <div id="menuList"></div></div>
+    </div>
+  </div></section>
+</main>
+
+<nav class="bnav" id="bnav" aria-label="Навигация">
+  <a class="bn on" data-p="home" href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Главная</a>
+  <a class="bn" data-go="menu" href="#menu"><svg viewBox="0 0 24 24"><path d="M5 9h12v4a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 10h2a2 2 0 0 1 0 4h-2M8 3v3M12 3v3"/></svg>Меню</a>
+  <button class="cartbtn hidden" id="cartBtn" aria-label="Открыть корзину"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span id="cnt">0</span></button>
+  <a class="bn" data-p="cabinet" href="#cabinet"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Кабинет</a>
+</nav>
+
+<div class="veil" id="veil"></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Меню" aria-hidden="true">
+  <button class="close" id="closeBtn" aria-label="Закрыть">×</button>
+  <h3 id="panelTitle">Молочная пенка</h3>
+  <a href="#cabinet">Личный кабинет</a>
+  <a href="#admin" id="adminLink" class="hidden">Панель владельца</a>
+  <a href="#menu" data-go="menu">Меню</a>
+  <a href="#about" data-go="about">О нас</a>
+</aside>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Корзина" aria-hidden="true">
+  <button class="close" id="cClose" aria-label="Закрыть">×</button>
+  <h3>Ваш заказ</h3>
+  <div class="lines" id="lines"></div>
+  <div class="total"><span>Итого</span><span id="tot">0 ₽</span></div>
+  <div class="note hidden" id="gate">Чтобы копить баллы и сохранять историю заказов, войдите или создайте аккаунт. Или закажите без аккаунта на самовывоз.<br><button class="btn" id="gLogin">Войти или зарегистрироваться</button><button class="btn ghost" id="gGuest">Самовывоз без аккаунта</button></div>
+  <button class="btn" id="checkout">Оформить заказ</button>
+</aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Описание позиции"><div class="mbox"><button class="close" id="mClose" aria-label="Закрыть">×</button><div id="mBody"></div></div></div>
+<div class="modal" id="amodal" role="dialog" aria-modal="true" aria-label="Редактирование блюда"><div class="mbox"><button class="close" id="aClose" aria-label="Закрыть">×</button><div id="aBody"></div></div></div>
+<div class="modal" id="pmodal" role="dialog" aria-modal="true" aria-label="Политика конфиденциальности"><div class="mbox"><button class="close" id="pClose" aria-label="Закрыть">×</button><div id="pBody"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ============================================================================
+   НАСТРОЙКИ САЙТА (меняйте только этот блок при запуске под новую кофейню)
+   ============================================================================ */
+const SITE_CONFIG = {
+  // 1. Название и тексты
+  name: "Молочная пенка",
+  tabTitle: "Молочная пенка — кофейня",
+  description: "Кофе и свежая выпечка навынос. Закажите заранее и заберите без очереди.",
+  heroTag: "Кофейня · самовывоз",
+  heroTitle: "Молочная",
+  heroTitleAccent: "пенка",
+  heroSubtitle: "Кофе и выпечка навынос. Закажите заранее и заберите без очереди.",
+
+  // 2. Часы работы и контакты
+  hours: "Каждый день с 8:00 до 21:00",
+  address: "г. Москва, ул. Примерная, 12",
+  phone: "+7 (900) 000-00-00",
+  telegram: "", // например: "https://t.me/your_coffee"
+  vk: "",       // например: "https://vk.com/your_coffee"
+  email: "hello@example.ru",
+  legalName: "ИП Иванов И.И. (демо-шаблон)",
+
+  // 3. Цветовая палитра
+  theme: {
+    dark: "#2a1f18",
+    card: "#3b2c22",
+    card2: "#4a382c",
+    gold: "#d4a870",
+    goldInk: "#2a1f18",
+    sheet: "#f6efe6",
+    field: "#ebe0d2",
+    ink: "#2a1f18",
+    muted: "#8a7461",
+    line: "#e0d1bd",
+    lt: "#f3e8da",
+    lm: "#bba792"
+  },
+
+  // 4. Бонусная программа и оплата
+  bonus: {
+    welcome: 100,
+    cashbackPercent: 5,
+    levels: [["Новичок", 0], ["Постоянный гость", 300], ["Гурман", 1000]]
+  },
+  pickupMinutes: [15, 30, 45, 60],
+  // Демо-переключатель онлайн-оплаты. Для реального приёма платежей подключите
+  // эквайринг (ЮKassa / CloudPayments) через серверную функцию на ИП/ООО/самозанятого.
+  enableOnlinePayDemo: false, // true = показывать «Картой онлайн (демо)» и «СБП (демо)». В боевом сайте оставьте false.
+
+  // 5. Подключение сервера Supabase (оставьте пустым для автономного демо-режима)
+  // Где взять бесплатно: supabase.com -> Project Settings -> API
+  supabaseUrl: "https://qxnyqxgoopcaalkbuojg.supabase.co",
+  supabaseAnonKey: "sb_publishable_S3-aFrERzbi8chsvljApWg_BG4Z50sa",
+  supabaseBucket: "menu-images",
+
+  // 5b. Подсказки адреса при вводе (поле «Адрес» в личном кабинете)
+  //   provider: "photon"  — бесплатно, без ключа, данные OpenStreetMap
+  //             "dadata"  — точнее для адресов РФ, нужен публичный токен (dadata.ru -> Профиль -> API-ключи)
+  //             "off"     — выключить подсказки
+  addressSearch: {
+    provider: "photon",
+    dadataToken: "",
+    biasLat: 55.7558, biasLon: 37.6173, // центр города заведения: подсказки сначала рядом с ним
+    countryCodes: ["RU"]                // пусто [] = без фильтра по странам
+  },
+
+  // 6. Стартовое меню (КБЖУ и составы примерные — для реального запуска замените на данные клиента!
+  //    Поле img может содержать URL фото, например "images/latte.jpg" или "https://...")
+  defaultMenu: [
+    {id:"kapuchino",n:"Капучино",d:"Эспрессо, молоко, пенка",p:290,c:"Кофе",e:"☕",img:"",w:"180 мл",k:110,b:6,f:6,cb:9,i:"эспрессо, цельное молоко",t:"Двойной эспрессо и плотная молочная пенка."},
+    {id:"latte-oat",n:"Латте на овсяном",d:"Эспрессо и овсяное молоко",p:330,c:"Кофе",e:"🥛",img:"",w:"300 мл",k:150,b:3,f:6,cb:21,i:"эспрессо, овсяное молоко",t:"Кофе с растительным молоком, без лактозы."},
+    {id:"flat-white",n:"Флэт уайт",d:"Двойной эспрессо, мало молока",p:310,c:"Кофе",e:"🤎",img:"",w:"160 мл",k:95,b:5,f:5,cb:7,i:"двойной эспрессо, цельное молоко",t:"Больше кофе, меньше пены. Насыщенный вкус."},
+    {id:"matcha-latte",n:"Матча-латте",d:"Матча и молоко",p:350,c:"Чай",e:"🍵",img:"",w:"300 мл",k:140,b:5,f:6,cb:16,i:"чай матча, молоко, тростниковый сахар",t:"Японский зелёный чай с молоком."},
+    {id:"chay-bergamot",n:"Чай с бергамотом",d:"Чёрный чай, лимон",p:240,c:"Чай",e:"🫖",img:"",w:"400 мл",k:5,b:0,f:0,cb:1,i:"чёрный чай с бергамотом, лимон",t:"Крепкий чай с цитрусовым ароматом."},
+    {id:"kruassan",n:"Круассан",d:"Слоёный, свежая выпечка",p:190,c:"Выпечка",e:"🥐",img:"",w:"90 г",k:360,b:7,f:20,cb:38,i:"пшеничная мука, сливочное масло, молоко, дрожжи, сахар, соль",t:"Слоёный, выпекаем каждое утро."},
+    {id:"cheesecake",n:"Чизкейк",d:"Нью-Йорк, ягодный соус",p:320,c:"Десерты",e:"🍰",img:"",w:"140 г",k:410,b:7,f:28,cb:32,i:"сливочный сыр, сливки, песочное печенье, яйцо, сахар, ягодный соус",t:"На песочной основе, с ягодным соусом."},
+    {id:"cookie-choc",n:"Печенье с шоколадом",d:"С кусочками шоколада",p:150,c:"Десерты",e:"🍪",img:"",w:"70 г",k:330,b:4,f:15,cb:45,i:"пшеничная мука, шоколад, сливочное масло, сахар, яйцо",t:"Хрустящее по краям, мягкое внутри."}
+  ]
+};
+/* ============================================================================ */
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let tt;function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2800)}
+
+/* ---------- apply SITE_CONFIG ---------- */
+function applyConfig(){
+  document.title = SITE_CONFIG.tabTitle || SITE_CONFIG.name;
+  const md = document.querySelector('meta[name="description"]');
+  if(md) md.content = SITE_CONFIG.description;
+  const map = {dark:"--dark",card:"--card",card2:"--card2",gold:"--gold",goldInk:"--gold-ink",sheet:"--sheet",field:"--field",ink:"--ink",muted:"--muted",line:"--line",lt:"--lt",lm:"--lm"};
+  const th = SITE_CONFIG.theme || {};
+  const decl = Object.entries(map).filter(([k])=>/^#[0-9a-f]{3,8}$/i.test(th[k]||"")).map(([k,v])=>v+":"+th[k]).join(";");
+  if(decl){const st=document.createElement("style");st.id="themeCfg";st.textContent=":root{"+decl+"}";document.head.appendChild(st)}
+  $("logoText").textContent = SITE_CONFIG.name;
+  $("panelTitle").textContent = SITE_CONFIG.name;
+  $("heroTag").textContent = SITE_CONFIG.heroTag;
+  $("heroTitle").innerHTML = `${esc(SITE_CONFIG.heroTitle)} <em>${esc(SITE_CONFIG.heroTitleAccent)}</em>`;
+  $("heroSub").textContent = SITE_CONFIG.heroSubtitle;
+  $("footTitle").textContent = SITE_CONFIG.name;
+  $("footText").textContent = [SITE_CONFIG.address, SITE_CONFIG.hours].filter(Boolean).join(" · ");
+  const links=[];
+  if(SITE_CONFIG.phone) links.push(`<a href="tel:${esc(SITE_CONFIG.phone.replace(/[^\d+]/g,""))}">${esc(SITE_CONFIG.phone)}</a>`);
+  if(SITE_CONFIG.telegram) links.push(`<a href="${esc(SITE_CONFIG.telegram)}" target="_blank" rel="noopener">Telegram</a>`);
+  if(SITE_CONFIG.vk) links.push(`<a href="${esc(SITE_CONFIG.vk)}" target="_blank" rel="noopener">VK</a>`);
+  $("footLinks").innerHTML = links.join("");
+  $("cashbackNote").textContent = `1 балл = 1 ₽. Начисляем ${SITE_CONFIG.bonus.cashbackPercent}% баллами с каждого заказа.`;
+}
+applyConfig();
+
+const DEFAULT = SITE_CONFIG.defaultMenu.map(i=>Object.assign({on:true,o:0},i));
+let items=DEFAULT.slice();
+const find=id=>items.find(i=>i.id===id);
+const PAY={cash:"На кассе",card:"Картой онлайн (демо)",sbp:"СБП (демо)"};
+const STAT={new:"Новый",cooking:"Готовится",ready:"Готов",done:"Выдан",cancelled:"Отменён"};
+
+/* ---------- storage: localStorage + in-memory fallback ---------- */
+let mem={},warned=false;
+function store(k,v){try{
+  if(v===undefined){const raw=localStorage.getItem(k);if(raw===null)return null;try{return JSON.parse(raw)}catch(e){localStorage.removeItem(k);return null}}
+  v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));return true
+}catch(e){if(v!==undefined&&!warned){warned=true;toast("Не удалось сохранить данные в браузере.")}return null}}
+const get=k=>{const v=store(k);return v!==null&&v!==undefined?v:(mem[k]??null)};
+function put(k,v){mem[k]=v;store(k,v)}
+
+/* ---------- validation & helpers ---------- */
+const cnt=v=>Math.max(0,Math.floor(Number(v)||0));
+const validEmail=e=>typeof e==="string"&&e.length<=80&&/^\S+@\S+\.\S+$/.test(e);
+const validPass=p=>typeof p==="string"&&p.length>=6&&p.length<=64;
+const validName=n=>typeof n==="string"&&n.trim().length>=1&&n.trim().length<=40;
+const safeImgUrl=v=>{
+  if(typeof v!=="string")return"";
+  const s=v.trim();
+  if(!s)return"";
+  if((s.length<=2000&&/^https?:\/\/[^\s'"()\\<>]+$/i.test(s))||/^images\/[a-zA-Z0-9_.\-/]+$/.test(s)||/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s))return s;
+  return"";
+};
+const bgOf=i=>i.img?` style="background-image:url('${esc(i.img)}')"`: "";
+const rand6=()=>{const a=crypto.getRandomValues(new Uint32Array(2));return((a[0].toString(36)+a[1].toString(36)).replace(/[^a-z0-9]/g,"").slice(0,6)).toUpperCase().padEnd(6,"0")};
+
+const userMsg=e=>{const m=String((e&&e.message)||"");return m.startsWith("ORDER:")?m.slice(6).trim():"Не удалось отправить заказ. Попробуйте ещё раз."};
+function normItem(id,d){d=d||{};const nn=v=>v===null||v===undefined||v===""?null:Math.max(0,Number(v)||0);
+  return{id,n:String(d.n||"").slice(0,60),d:String(d.d||"").slice(0,120),p:cnt(d.p),c:String(d.c||"Другое").slice(0,24),e:String(d.e||"🍽️").slice(0,8),img:safeImgUrl(d.img),w:String(d.w||"").slice(0,20),k:nn(d.k),b:nn(d.b),f:nn(d.f),cb:nn(d.cb),i:String(d.i||"").slice(0,300),t:String(d.t||"").slice(0,200),on:d.on!==false&&d.on_sale!==false,o:Number(d.o??d.sort_order)||0,stock_qty:d.stock_qty}}
+function normalizeCart(d){if(!Array.isArray(d))return[];const out=[];
+  d.forEach(l=>{if(l&&typeof l.id==="string"&&find(l.id)&&Number.isSafeInteger(l.q)&&l.q>0){const e=out.find(x=>x.id===l.id);e?e.q=Math.min(99,e.q+l.q):out.push({id:l.id,q:Math.min(99,l.q)})}});return out}
+function normalizeOrder(d){
+  if(!d||typeof d!=="object")return null;
+  if(!SITE_CONFIG.pickupMinutes.includes(d.mins)||![1,30].includes(d.speed)||!Number.isFinite(d.t0)||!Number.isFinite(d.born)||!Number.isFinite(d.el)||d.el<0||!Number.isFinite(d.total))return null;
+  return{no:String(d.no).slice(0,12),mins:d.mins,born:d.born,t0:d.t0,el:d.el,speed:d.speed,stage:[-1,0,1,2].includes(d.stage)?d.stage:0,lines:String(d.lines||"").slice(0,300),total:d.total,live:d.live===true}}
+
+const users=()=>{const u=get("users");return u&&typeof u==="object"&&!Array.isArray(u)?u:{}};
+let sb=null,sbUser=null,sbProfile=null,sbOrders=[],live=false,isAdmin=false,schemaMissing=false,netError=false,rtFallback=null,adminCh=null,pendingPage=null;
+
+function me(){
+  if(live){
+    if(!sbUser)return null;
+    const p=sbProfile||{};
+    return{mail:sbUser.email||"",name:String(p.name||sbUser.user_metadata?.name||"Гость").slice(0,40),addr:String(p.addr||"").slice(0,150),points:cnt(p.points),earned:cnt(p.earned),orders:sbOrders}
+  }
+  const s=get("session");if(!s||typeof s.mail!=="string")return null;const r=users()[s.mail];if(!r||typeof r!=="object")return null;
+  return{mail:s.mail,name:String(r.name||"").slice(0,40),addr:String(r.addr||"").slice(0,150),points:cnt(r.points),earned:cnt(r.earned),orders:Array.isArray(r.orders)?r.orders.filter(o=>o&&typeof o==="object").slice(0,50):[],salt:r.salt,hash:r.hash,pass:r.pass}
+}
+function saveU(u){if(live)return;const us=users(),rec={name:u.name,addr:u.addr,points:cnt(u.points),earned:cnt(u.earned),orders:u.orders};
+  if(u.hash){rec.salt=u.salt;rec.hash=u.hash}else if(u.pass)rec.pass=u.pass;us[u.mail]=rec;put("users",us)}
+const owner=()=>{const u=me();return u?u.mail:"guest"};
+const saveCart=()=>put("cart2:"+owner(),cart),saveOrder=()=>put("order:"+owner(),order);
+
+/* ---------- password hashing for offline demo (PBKDF2-SHA256) ---------- */
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+const newSalt=()=>hex(crypto.getRandomValues(new Uint8Array(16)));
+async function hashPass(pass,salt){
+  if(typeof crypto!=="undefined"&&crypto.subtle){
+    const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveBits"]);
+    return hex(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:new TextEncoder().encode(salt),iterations:150000},k,256));
+  }
+  let h=2166136261;const str=salt+":"+pass;
+  for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}
+  return "fb-"+(h>>>0).toString(16);
+}
+
+/* ---------- state ---------- */
+let mode="login",next=null,payMode="user",placed=false,useP=false,submitting=false,busy=false,q="",curCat="Все";
+let cart=[],order=normalizeOrder(get("order:"+owner()));
+let allMenu=[],adminOrders=[],adminTab="orders",adminFilter="act",formImg="",liveOrderStatus={};
+cart=normalizeCart(get("cart2:"+owner()));
+
+function remaining(id){
+  const it=allMenu.find(x=>x.id===id);
+  if(!it||it.stock_qty===null||it.stock_qty===undefined)return null;
+  return Math.max(0,cnt(it.stock_qty));
+}
+const sumTot=()=>cart.reduce((s,l)=>s+l.q*(find(l.id)||{p:0}).p,0);
+
+/* ---------- accessibility: focus + inert ---------- */
+let lastFocus=null;
+const BG=["p-home","p-login","p-cabinet","p-pay","p-admin","bnav","burger"];
+function lock(on,focusEl){BG.forEach(id=>{$(id).inert=on});
+  if(on){lastFocus=document.activeElement;focusEl&&focusEl.focus()}else if(lastFocus){lastFocus.focus&&lastFocus.focus();lastFocus=null}}
+["panel","drawer","modal","amodal","pmodal"].forEach(id=>$(id).inert=true);
+
+/* ---------- hero showcase ---------- */
+let fi=0,heroT=null,heroTO=null;
+const featItems=()=>{const a=items.filter(i=>{const r=remaining(i.id);return r===null||r>0});return(a.length?a:items).slice(0,3)};
+function showFeat(){const f=featItems();if(!f.length)return;fi%=f.length;const i=f[fi],pl=$("plate");
+  pl.textContent=i.img?"":i.e;pl.style.backgroundImage=i.img?`url('${i.img}')`:"";pl.style.backgroundSize="cover";pl.style.backgroundPosition="center";
+  $("pn").textContent=i.n+" · "+i.p+" ₽";const d=$("dots");while(d.children.length<f.length)d.appendChild(document.createElement("i"));while(d.children.length>f.length)d.lastChild.remove();[...d.children].forEach((x,k)=>x.classList.toggle("on",k===fi))}
+function rotate(){$("plate").classList.add("fade");heroTO=setTimeout(()=>{fi++;showFeat();$("plate").classList.remove("fade")},500)}
+const startHero=()=>{if(!heroT&&!document.hidden)heroT=setInterval(rotate,4500)};
+const stopHero=()=>{clearInterval(heroT);clearTimeout(heroTO);heroT=null;$("plate").classList.remove("fade")};
+
+/* ---------- menu ---------- */
+const grid=$("grid"),chips=$("chips");
+function buildChips(){const cats=["Все",...new Set(items.map(i=>i.c))];if(!cats.includes(curCat))curCat="Все";chips.innerHTML="";
+  cats.forEach(c=>{const b=document.createElement("button");b.className="tb"+(c===curCat?" on":"");b.textContent=c;b.setAttribute("aria-pressed",c===curCat);
+    b.onclick=()=>{curCat=c;buildChips();draw()};chips.appendChild(b)})}
+function draw(){
+  grid.innerHTML="";
+  items.filter(i=>(curCat==="Все"||i.c===curCat)&&i.n.toLowerCase().includes(q)).forEach(i=>{
+    const r=remaining(i.id),out=r===0,el=document.createElement("article");el.className="item"+(out?" out":"");el.tabIndex=0;el.setAttribute("role","button");el.setAttribute("aria-label",i.n+", "+i.p+" ₽. Подробнее");
+    const badge=r===null?"":out?'<span class="stk">Нет в наличии</span>':r<=5?`<span class="stk">Осталось ${r}</span>`:"";
+    el.innerHTML=`${badge}<div class="ph"${bgOf(i)}>${i.img?"":esc(i.e)}</div><div class="ib"><h3>${esc(i.n)}</h3><p>${esc(i.d)}</p><div class="row"><span class="price">${i.p} ₽</span><button class="add" ${out?"disabled":""} aria-label="Добавить ${esc(i.n)} в корзину">+</button></div></div>`;
+    el.querySelector(".add").onclick=e=>{e.stopPropagation();addCart(i.id)};
+    el.onclick=()=>openItem(i);el.onkeydown=e=>{if(e.target===el&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openItem(i)}};
+    grid.appendChild(el)});
+  if(!grid.children.length)grid.innerHTML='<p class="sub">Ничего не найдено.</p>'}
+$("search").oninput=e=>{q=e.target.value.trim().toLowerCase().slice(0,40);draw()};
+function openItem(i){const r=remaining(i.id),out=r===0,nut=i.k!==null?`<div class="nut"><div><b>${i.k}</b><small>ккал</small></div><div><b>${i.b??"–"}</b><small>белки, г</small></div><div><b>${i.f??"–"}</b><small>жиры, г</small></div><div><b>${i.cb??"–"}</b><small>углеводы, г</small></div></div>`:"";
+  $("mBody").innerHTML=`<div class="ph"${bgOf(i)}>${i.img?"":esc(i.e)}</div><h2>${esc(i.n)}</h2><p class="sub">${esc(i.w)}${r!==null?(i.w?" · ":"")+(out?"нет в наличии":"осталось "+r):""}</p><p>${esc(i.t||i.d)}</p>${nut}${i.i?`<p><b>Состав:</b> ${esc(i.i)}.</p>`:""}<div class="row" style="margin-top:18px"><span class="price">${i.p} ₽</span><button class="btn" id="mAdd" ${out?"disabled":""}>В корзину</button></div>${i.k!==null?'<p class="sub" style="font-size:.8rem">Значения КБЖУ и состав в демо приведены ориентировочно.</p>':""}`;
+  $("mAdd").onclick=()=>{addCart(i.id);closeModal()};$("modal").inert=false;$("modal").classList.add("on");lock(true,$("mClose"))}
+function closeModal(){if(!$("modal").classList.contains("on"))return;$("modal").classList.remove("on");$("modal").inert=true;lock(false)}
+$("mClose").onclick=closeModal;$("modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
+
+/* ---------- privacy modal ---------- */
+function openPrivacy(){
+  $("pBody").innerHTML=`<h2>Политика конфиденциальности</h2>
+  <p class="sub">${esc(SITE_CONFIG.legalName)}</p>
+  <p style="margin-top:14px">Мы обрабатываем имя, электронную почту и адрес доставки только для оформления предзаказа, начисления бонусов и связи по заказу.</p>
+  <p>Данные не передаются третьим лицам, кроме сервисов хостинга и базы данных, необходимых для работы сайта. По вопросам удаления данных пишите на <a href="mailto:${esc(SITE_CONFIG.email)}">${esc(SITE_CONFIG.email)}</a>.</p>
+  <p class="sub" style="font-size:.82rem">Примечание для владельца: при работе с персональными данными граждан РФ учитывайте требования 152-ФЗ (размещение баз данных на серверах в РФ).</p>`;
+  $("pmodal").inert=false;$("pmodal").classList.add("on");lock(true,$("pClose"));
+}
+function closePrivacy(){if(!$("pmodal").classList.contains("on"))return;$("pmodal").classList.remove("on");$("pmodal").inert=true;lock(false)}
+$("openPrivacy").onclick=openPrivacy;
+$("regPrivacy").onclick=e=>{e.preventDefault();e.stopPropagation();openPrivacy()};
+$("pClose").onclick=closePrivacy;
+$("pmodal").onclick=e=>{if(e.target.id==="pmodal")closePrivacy()};
+
+/* ---------- panel + cart drawer ---------- */
+const panel=$("panel"),drawer=$("drawer"),veil=$("veil");
+function setPanel(o){if(panel.classList.contains("open")===o)return;panel.classList.toggle("open",o);panel.inert=!o;veil.classList.toggle("on",o);panel.setAttribute("aria-hidden",!o);lock(o,$("closeBtn"))}
+function setCart(o){if(drawer.classList.contains("open")===o)return;drawer.classList.toggle("open",o);drawer.inert=!o;veil.classList.toggle("on",o);drawer.setAttribute("aria-hidden",!o);lock(o,$("cClose"))}
+$("burger").onclick=()=>setPanel(true);$("closeBtn").onclick=()=>setPanel(false);$("cClose").onclick=()=>setCart(false);
+veil.onclick=()=>{setPanel(false);setCart(false)};
+addEventListener("keydown",e=>{if(e.key==="Escape"){setPanel(false);setCart(false);closeModal();closeForm();closePrivacy()}});
+document.querySelectorAll("#panel a").forEach(a=>a.addEventListener("click",()=>setPanel(false)));
+
+$("cartBtn").onclick=()=>setCart(true);
+
+function addCart(id,k=1){const it=find(id);if(!it)return;const l=cart.find(x=>x.id===id),have=l?l.q:0,r=remaining(id);
+  if(r!==null&&have+k>r)return toast(r?`Осталось только ${r} шт.`:"Нет в наличии");
+  if(have>=99)return toast("Максимум 99 штук одной позиции");
+  l?l.q+=k:cart.push({id,q:k});placed=false;saveCart();upd();toast(`«${it.n}» в корзине`);const b=$("cartBtn");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")}
+function chg(id,d){const l=cart.find(x=>x.id===id);if(!l)return;if(d>0)return addCart(id,1);l.q+=d;if(l.q<1)cart=cart.filter(x=>x!==l);saveCart();upd()}
+function fixCart(){const before=JSON.stringify(cart);cart=normalizeCart(cart);
+  cart=cart.map(l=>{const r=remaining(l.id);return r===null?l:{id:l.id,q:Math.min(l.q,r)}}).filter(l=>l.q>0);
+  if(JSON.stringify(cart)!==before){saveCart();return true}return false}
+function upd(){$("cartBtn").classList.toggle("hidden",!cart.length);$("cnt").textContent=cart.reduce((s,l)=>s+l.q,0);renderCart();if($("p-pay").classList.contains("on"))renderPay()}
+function renderCart(){
+  $("lines").innerHTML=cart.length?cart.map(l=>{const i=find(l.id);return `<div class="line"><div class="e"${bgOf(i)}>${i.img?"":esc(i.e)}</div><div><b>${esc(i.n)}</b><br>${i.p*l.q} ₽</div><div class="qty"><button data-d="-1" data-id="${esc(l.id)}" aria-label="Меньше">−</button><span>${l.q}</span><button data-d="1" data-id="${esc(l.id)}" aria-label="Больше">+</button></div></div>`}).join(""):'<p class="sub">Корзина пуста. Добавьте что-нибудь из меню.</p>';
+  $("tot").textContent=sumTot()+" ₽";$("checkout").disabled=!cart.length;$("gate").classList.add("hidden")}
+$("lines").onclick=e=>{const b=e.target.closest("button[data-id]");if(b)chg(b.dataset.id,+b.dataset.d)};
+$("checkout").onclick=()=>{fixCart();upd();if(!cart.length)return;
+  if(me()){payMode="user";setCart(false);go("pay")}else $("gate").classList.remove("hidden")};
+$("gLogin").onclick=()=>{next="pay";setCart(false);go("login")};
+$("gGuest").onclick=()=>{payMode="guest";setCart(false);go("pay")};
+
+/* ---------- home banner ---------- */
+function renderBanner(){const u=me(),b=$("banner");
+  b.innerHTML=u?`<div class="av" id="bAv"></div><div class="tx"><b id="bName"></b><small>Баллов на счёте: ${u.points}</small></div><a class="btn" href="#cabinet">Кабинет</a>`
+   :`<div class="av">☕</div><div class="tx"><b>Бонусная программа</b><small>${SITE_CONFIG.bonus.welcome} баллов при регистрации и ${SITE_CONFIG.bonus.cashbackPercent}% с каждого заказа</small></div><a class="btn" href="#login">Войти</a>`;
+  if(u){$("bAv").textContent=(u.name||"?")[0].toUpperCase();$("bName").textContent="Здравствуйте, "+u.name}}
+
+/* ---------- auth (Supabase Auth + offline demo fallback, NO on-screen reset codes) ---------- */
+const MODES={
+  login:{t:"Вход",s:"Войдите, чтобы заказывать быстрее и копить баллы.",b:"Войти"},
+  reg:{t:"Регистрация",s:`Приветственный бонус: ${SITE_CONFIG.bonus.welcome} баллов на первый заказ.`,b:"Создать аккаунт"},
+  reset:{t:"Восстановление пароля",s:"Укажите почту: мы отправим ссылку для сброса пароля.",b:"Отправить письмо"},
+  recovery:{t:"Новый пароль",s:"Задайте новый пароль для вашего аккаунта.",b:"Сохранить пароль"}
+};
+function setMode(m){
+  mode=m;const c=MODES[m];
+  $("aT").textContent=c.t;$("aS").textContent=c.s;$("submit").textContent=c.b;
+  $("tLogin").classList.toggle("on",m==="login");$("tReg").classList.toggle("on",m==="reg");
+  $("seg").classList.toggle("hidden",m==="reset"||m==="recovery");
+  $("nameBox").classList.toggle("hidden",m!=="reg");
+  $("consent").classList.toggle("hidden",m!=="reg");
+  $("passBox").classList.toggle("hidden",m==="reset");
+  $("fMail").parentElement && ($("fMail").disabled = m==="recovery");
+  $("forgot").textContent=(m==="reset"||m==="recovery")?"Вернуться ко входу":"Забыли пароль?";
+  $("forgot").classList.toggle("hidden",m==="reg");
+  $("lblPass").textContent=(m==="recovery")?"Новый пароль":"Пароль";
+  $("fPass").autocomplete=m==="login"?"current-password":"new-password";
+  $("resetNote").classList.add("hidden");
+  if(m==="reset"&&!live){
+    $("resetNote").textContent="В автономном демо-режиме отправка писем отключена. Подключите Supabase в настройках (SITE_CONFIG), чтобы сброс пароля приходил на почту.";
+    $("resetNote").classList.remove("hidden");
+  }
+  $("msg").textContent="";
+  $("authModeNote").textContent=live?"Авторизация через защищённый сервер Supabase.":"Демо-режим: данные сохраняются только в этом браузере.";
+}
+$("tLogin").onclick=()=>setMode("login");$("tReg").onclick=()=>setMode("reg");
+$("forgot").onclick=()=>setMode(mode==="reset"||mode==="recovery"?"login":"reset");
+$("eye").onclick=()=>{const p=$("fPass"),h=p.type==="password";p.type=h?"text":"password";$("eye").textContent=h?"Скрыть":"Показать"};
+["fName","fMail","fPass"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter")$("submit").click()}));
+
+function afterAuth(mail){
+  if(!live)put("session",{mail});
+  const g=normalizeCart(get("cart2:guest"));cart=normalizeCart(get("cart2:"+mail));
+  g.forEach(l=>{const e=cart.find(x=>x.id===l.id);e?e.q=Math.min(99,e.q+l.q):cart.push(l)});
+  order=normalizeOrder(get("order:"+mail));const guestOrd=normalizeOrder(get("order:guest"));if(!order&&guestOrd){order=guestOrd;put("order:guest",null)}
+  put("cart2:guest",[]);fixCart();saveCart();saveOrder();upd();$("fPass").value="";$("msg").textContent="";
+  if(next==="pay"&&cart.length){next=null;payMode="user";go("pay")}else go("cabinet",true)
+}
+
+$("submit").onclick=async()=>{
+  if(busy)return;const m=$("msg"),mail=$("fMail").value.trim().toLowerCase(),pass=$("fPass").value,name=$("fName").value.trim();
+  if(mode!=="recovery"&&!validEmail(mail))return m.textContent="Введите почту в формате name@mail.ru";
+  if(mode!=="reset"&&!validPass(pass))return m.textContent="Пароль: от 6 до 64 символов";
+  busy=true;$("submit").disabled=true;
+  try{
+    if(live&&sb){
+      if(mode==="reset"){
+        const{error}=await sb.auth.resetPasswordForEmail(mail,{redirectTo:location.origin+location.pathname});
+        if(error){m.textContent=error.message;return}
+        $("resetNote").textContent="Если аккаунт существует, письмо со ссылкой отправлено на "+mail+".";
+        $("resetNote").classList.remove("hidden");m.textContent="";return;
+      }
+      if(mode==="recovery"){
+        const{error}=await sb.auth.updateUser({password:pass});
+        if(error){m.textContent=error.message;return}
+        toast("Пароль обновлён");setMode("login");go("cabinet");return;
+      }
+      if(mode==="reg"){
+        if(!validName(name))return m.textContent="Укажите имя (до 40 символов)";
+        if(!$("fOk").checked)return m.textContent="Нужно согласие с политикой конфиденциальности";
+        const{data,error}=await sb.auth.signUp({email:mail,password:pass,options:{data:{name}}});
+        if(error){m.textContent=error.message;return}
+        if(!data.session){
+          $("resetNote").textContent="Аккаунт создан! Подтвердите почту по ссылке из письма, затем войдите.";
+          $("resetNote").classList.remove("hidden");return;
+        }
+        sbUser=data.user;await loadUserData();toast("Аккаунт создан!");afterAuth(mail);return;
+      }
+      const{data,error}=await sb.auth.signInWithPassword({email:mail,password:pass});
+      if(error){m.textContent="Неверная почта или пароль";return}
+      sbUser=data.user;await loadUserData();toast("Вы вошли");afterAuth(mail);return;
+    }
+
+    /* Offline demo fallback */
+    const us=users();
+    if(mode==="reset"){m.textContent="В автономном демо-режиме сброс пароля по почте недоступен.";return}
+    if(mode==="reg"){
+      if(!validName(name))return m.textContent="Укажите имя (до 40 символов)";
+      if(!$("fOk").checked)return m.textContent="Нужно согласие с политикой конфиденциальности";
+      if(us[mail])return m.textContent="Эта почта уже зарегистрирована. Войдите.";
+      const salt=newSalt();
+      us[mail]={name,salt,hash:await hashPass(pass,salt),addr:"",points:SITE_CONFIG.bonus.welcome,earned:SITE_CONFIG.bonus.welcome,orders:[]};
+      put("users",us);toast(`Аккаунт создан (демо). +${SITE_CONFIG.bonus.welcome} баллов`);
+    }else{
+      const u=us[mail];let ok=false;
+      if(u&&u.hash)ok=(await hashPass(pass,u.salt))===u.hash;
+      else if(u&&typeof u.pass==="string"&&u.pass===pass){ok=true;u.salt=newSalt();u.hash=await hashPass(pass,u.salt);delete u.pass;put("users",us)}
+      if(!ok)return m.textContent="Неверная почта или пароль";toast("Вы вошли (демо)");
+    }
+    afterAuth(mail);
+  }catch(e){m.textContent="Ошибка авторизации. Попробуйте позже."}
+  finally{busy=false;$("submit").disabled=false}
+};
+
+/* floating menu tiles on auth page */
+const SLOTS=[{top:"9%",left:"7%"},{top:"11%",right:"7%"},{bottom:"9%",left:"6%"},{bottom:"11%",right:"7%"},{top:"42%",left:"3%"},{top:"46%",right:"3%"}];
+let tiTimer=null,lastSlot=-1;
+function spawn(){const lay=$("fl");if(matchMedia("(prefers-reduced-motion:reduce)").matches||!items.length)return;
+  let k;do{k=Math.floor(Math.random()*SLOTS.length)}while(k===lastSlot);lastSlot=k;
+  const i=items[Math.floor(Math.random()*items.length)],t=document.createElement("div");t.className="tile";Object.assign(t.style,SLOTS[k]);
+  t.innerHTML=`<b${bgOf(i)}>${i.img?"":esc(i.e)}</b>${esc(i.n)}<br><span>${i.p} ₽</span>`;lay.appendChild(t);setTimeout(()=>t.remove(),4700)}
+const startTiles=()=>{if(!tiTimer&&!document.hidden){spawn();tiTimer=setInterval(spawn,2600)}};
+const stopTiles=()=>{clearInterval(tiTimer);tiTimer=null;$("fl").innerHTML=""};
+
+/* ---------- cabinet ---------- */
+function renderCab(){const u=me();if(!u)return;
+  const LV=SITE_CONFIG.bonus.levels;
+  $("cAv").textContent=(u.name||"?")[0].toUpperCase();$("cName").textContent=u.name;$("cMail").textContent=u.mail;
+  const e=u.earned;let k=0;LV.forEach((l,i)=>{if(e>=l[1])k=i});const nx=LV[k+1];
+  $("pts").textContent=u.points;$("lvl").textContent=LV[k][0]+(nx?` · до уровня «${nx[0]}»: ${nx[1]-e} баллов`:" · высший уровень");
+  $("lvBar").style.width=(nx?Math.min(100,(e-LV[k][1])/(nx[1]-LV[k][1])*100):100)+"%";
+  $("addr").value=u.addr;$("addrNow").textContent=u.addr?"Сохранён: "+u.addr:"Адрес пока не указан";$("pName").value=u.name;
+  $("orders").innerHTML=u.orders.length?u.orders.slice(0,5).map(x=>`<div class="ord"><div><b>№${esc(x.no)}</b> · ${esc(x.date)}<br><small>${esc(x.lines)}${x.pay?" · "+esc(x.pay):""}</small></div><b>${esc(x.total)} ₽</b></div>`).join(""):'<p class="sub" style="margin:0">Заказов пока нет.</p>'}
+$("saveAddr").onclick=async()=>{const u=me();if(!u)return;const v=$("addr").value.trim().slice(0,150);
+  if(live&&sb&&sbUser){const{error}=await sb.from("profiles").update({addr:v}).eq("id",sbUser.id);if(error)return toast("Не удалось сохранить");await loadUserData()}
+  else{u.addr=v;saveU(u)}
+  renderCab();toast("Адрес сохранён")};
+$("saveName").onclick=async()=>{const u=me(),v=$("pName").value.trim();if(!u)return;if(!validName(v))return toast("Укажите имя (до 40 символов)");
+  if(live&&sb&&sbUser){const{error}=await sb.from("profiles").update({name:v}).eq("id",sbUser.id);if(error)return toast("Не удалось сохранить");await loadUserData()}
+  else{u.name=v;saveU(u)}
+  renderCab();renderBanner();toast("Имя сохранено")};
+$("logout").onclick=async()=>{
+  if(live&&sb){await sb.auth.signOut();if(adminCh){sb.removeChannel(adminCh);adminCh=null}sbUser=null;sbProfile=null;sbOrders=[];isAdmin=false;$("adminLink").classList.add("hidden")}
+  else put("session",null);
+  cart=normalizeCart(get("cart2:guest"));order=normalizeOrder(get("order:guest"));upd();go("home");toast("Вы вышли")};
+
+/* ---------- address autocomplete (Photon / OpenStreetMap or DaData) ---------- */
+function fmtPhoton(p){
+  const street=p.street?p.street+(p.housenumber?", "+p.housenumber:""):"";
+  const poi=p.name&&p.name!==p.street&&p.name!==p.city?p.name:"";
+  const parts=[poi,street||(!poi?p.name:""),p.district,p.city||p.town||p.village,p.state].filter(Boolean);
+  return [...new Set(parts)].join(", ");
+}
+function attachAddressSuggest(input){
+  const cfg=SITE_CONFIG.addressSearch||{},prov=cfg.provider||"off";
+  if(prov==="off"||!input)return;
+  const wrap=document.createElement("div");wrap.className="ac";input.parentNode.insertBefore(wrap,input);wrap.appendChild(input);
+  const list=document.createElement("ul");list.className="aclist hidden";list.id=input.id+"List";list.setAttribute("role","listbox");list.setAttribute("aria-label","Подсказки адреса");wrap.appendChild(list);
+  input.setAttribute("role","combobox");input.setAttribute("aria-autocomplete","list");input.setAttribute("aria-expanded","false");input.setAttribute("aria-controls",list.id);input.autocomplete="off";
+  let timer=null,ctrl=null,opts=[],act=-1;
+  const optEls=()=>[...list.querySelectorAll('[role="option"]')];
+  const close=()=>{list.classList.add("hidden");input.setAttribute("aria-expanded","false");act=-1;input.removeAttribute("aria-activedescendant")};
+  const mark=()=>optEls().forEach((li,k)=>{const on=k===act;li.setAttribute("aria-selected",on);if(on){input.setAttribute("aria-activedescendant",li.id);li.scrollIntoView({block:"nearest"})}});
+  const pick=k=>{if(!opts[k])return;input.value=opts[k].slice(0,150);close()};
+  const render=()=>{
+    list.innerHTML="";
+    opts.forEach((t,k)=>{const li=document.createElement("li");li.id=input.id+"Opt"+k;li.setAttribute("role","option");li.setAttribute("aria-selected","false");li.textContent=t;
+      li.addEventListener("mousedown",e=>{e.preventDefault();pick(k)});list.appendChild(li)});
+    if(prov!=="dadata"&&opts.length){const n=document.createElement("li");n.className="acnote";n.setAttribute("role","presentation");n.textContent="Данные © участники OpenStreetMap";list.appendChild(n)}
+    list.classList.toggle("hidden",!opts.length);input.setAttribute("aria-expanded",String(!!opts.length));act=-1};
+  async function search(text){
+    if(ctrl)ctrl.abort();ctrl=new AbortController();const signal=ctrl.signal;
+    try{
+      let res=[];
+      if(prov==="dadata"&&cfg.dadataToken){
+        const r=await fetch("https://suggestions.dadata.ru/suggestions/api/4_1/rs/suggest/address",{method:"POST",signal,headers:{"Content-Type":"application/json","Accept":"application/json","Authorization":"Token "+cfg.dadataToken},body:JSON.stringify({query:text,count:6})});
+        if(!r.ok)throw new Error("dadata "+r.status);
+        res=((await r.json()).suggestions||[]).map(x=>x.value);
+      }else{
+        const u=new URL("https://photon.komoot.io/api/");u.searchParams.set("q",text);u.searchParams.set("limit","10");
+        if(Number.isFinite(cfg.biasLat)&&Number.isFinite(cfg.biasLon)){u.searchParams.set("lat",cfg.biasLat);u.searchParams.set("lon",cfg.biasLon)}
+        const r=await fetch(u,{signal});if(!r.ok)throw new Error("photon "+r.status);
+        const cc=(cfg.countryCodes||[]).map(x=>String(x).toUpperCase());
+        res=((await r.json()).features||[]).filter(f=>!cc.length||cc.includes(String((f.properties||{}).countrycode||"").toUpperCase())).map(f=>fmtPhoton(f.properties||{}));
+      }
+      opts=[...new Set(res.filter(Boolean))].slice(0,6);render();
+    }catch(e){if(e.name!=="AbortError"){console.warn("address search:",e.message);opts=[];render()}}
+  }
+  input.addEventListener("input",()=>{clearTimeout(timer);const v=input.value.trim();if(v.length<3){if(ctrl)ctrl.abort();opts=[];render();return}timer=setTimeout(()=>search(v),350)});
+  input.addEventListener("keydown",e=>{
+    const n=optEls().length;
+    if(e.key==="ArrowDown"&&n){e.preventDefault();act=(act+1)%n;mark()}
+    else if(e.key==="ArrowUp"&&n){e.preventDefault();act=(act-1+n)%n;mark()}
+    else if(e.key==="Enter"&&act>=0){e.preventDefault();pick(act)}
+    else if(e.key==="Escape"&&n){e.stopPropagation();close()}});
+  input.addEventListener("blur",()=>setTimeout(close,150));
+  input.addEventListener("focus",()=>{if(opts.length)render()});
+}
+attachAddressSuggest($("addr"));
+
+/* ---------- checkout ---------- */
+function renderPay(){
+  if(placed)return;
+  const s=$("sum"),f=$("payForm"),u=me();$("done").classList.add("hidden");
+  if(!cart.length){s.classList.remove("hidden");f.classList.add("hidden");s.innerHTML='<p class="sub" style="margin:0">Корзина пуста. <a href="#home">Вернуться в меню</a></p>';return}
+  const keep=$("pt")?$("pt").selectedIndex:0,guest=payMode==="guest"||!u,pts=guest?0:u.points,disc=useP?Math.min(pts,sumTot()):0,pay=sumTot()-disc;
+  s.classList.remove("hidden");f.classList.remove("hidden");
+  s.innerHTML=cart.map(l=>`<div class="row"><span>${esc(find(l.id).n)} × ${l.q}</span><span>${find(l.id).p*l.q} ₽</span></div>`).join("")+(disc?`<div class="row"><span>Списано баллов</span><span>−${disc} ₽</span></div>`:"")+`<hr style="border:0;border-top:1px solid var(--line)"><div class="row"><b>К оплате</b><b>${pay} ₽</b></div>`;
+  const time=`<label for="pt">Когда забрать</label><select id="pt">${SITE_CONFIG.pickupMinutes.map(m=>`<option>Через ${m} минут</option>`).join("")}</select>`;
+  const payOpts = SITE_CONFIG.enableOnlinePayDemo
+    ? `<label class="opt"><input type="radio" name="pw" value="cash" checked> Оплата на кассе при получении</label>
+       <label class="opt"><input type="radio" name="pw" value="card"> Картой онлайн (демо)</label>
+       <label class="opt"><input type="radio" name="pw" value="sbp"> СБП (демо)</label>`
+    : `<label class="opt"><input type="radio" name="pw" value="cash" checked> Оплата на кассе при получении</label>`;
+  f.innerHTML=guest?`<label for="gn" style="margin-top:0">Имя для заказа</label><input id="gn" autocomplete="name" maxlength="40">${time}<p class="sub">Оплата на кассе при получении.</p><button class="btn" id="go">Оформить самовывоз</button><button class="btn ghost" id="goLogin">Войти и копить баллы</button><div class="msg" id="pm" role="status"></div>`
+   :`<p style="margin:0"><b id="pUser"></b></p>${time}<label>Способ оплаты</label>${payOpts}${pts?`<label class="opt"><input type="checkbox" id="useP" ${useP?"checked":""}> Списать баллы (доступно ${pts})</label>`:""}<p class="sub" style="font-size:.85rem">Демо-режим: реальное списание средств не подключено. Начислим ${SITE_CONFIG.bonus.cashbackPercent}% баллами.</p><button class="btn" id="go">Подтвердить заказ (${pay} ₽)</button><div class="msg" id="pm" role="status"></div>`;
+  $("pt").selectedIndex=keep;
+  if(!guest){$("pUser").textContent="Здравствуйте, "+u.name+"!";if($("useP"))$("useP").onchange=e=>{useP=e.target.checked;renderPay()}}
+  $("go").onclick=()=>{
+    if(guest){const nm=$("gn").value.trim();if(!validName(nm))return $("pm").textContent="Укажите имя (до 40 символов)";finish(PAY.cash,nm)}
+    else{const sel=document.querySelector('input[name="pw"]:checked');finish(PAY[sel&&sel.value]||PAY.cash,u.name)}};
+  if(guest)$("goLogin").onclick=()=>{next="pay";go("login")}}
+
+async function finish(method,custName){
+  if(submitting)return;
+  if(fixCart()){upd();toast("Наличие изменилось, корзина обновлена.");return}
+  if(!cart.length){toast("Корзина пуста");upd();return}
+  submitting=true;$("go").disabled=true;
+  const u=me(),guest=payMode==="guest"||!u,total=sumTot(),sel=$("pt"),mins=SITE_CONFIG.pickupMinutes[sel.selectedIndex]||15,w=sel.value.toLowerCase(),
+  lines=cart.map(l=>({id:l.id,n:find(l.id).n,q:l.q,p:find(l.id).p})),text=lines.map(l=>l.q+"× "+l.n).join(", "),date=new Date().toLocaleDateString("ru-RU"),
+  sp=(!guest&&useP)?Math.min(u.points,total):0,pay=total-sp;
+  let no=rand6(),sent=false,bonus="";
+
+  if(live&&sb){
+    try{
+      const{data,error}=await sb.rpc("place_order",{
+        p_customer_name:String(custName||"").slice(0,40),
+        p_items:lines.map(l=>({id:l.id,q:l.q})),
+        p_pay_method:method,
+        p_when_pickup:w,
+        p_mins:mins,
+        p_use_points:(!guest&&useP)
+      });
+      if(error)throw error;
+      sent=true;if(data&&data.no)no=String(data.no).slice(0,12);
+      if(!guest){await loadUserData();if(data&&data.earned_points)bonus=` Начислено ${data.earned_points} баллов.`}
+    }catch(e){
+      console.warn(e);toast(userMsg(e));
+      submitting=false;if($("go"))$("go").disabled=false;return;
+    }
+  }else{
+    if(guest){const g=get("guestOrders"),arr=Array.isArray(g)?g:[];arr.unshift({no,date,lines:text,total,pay:method});put("guestOrders",arr.slice(0,20))}
+    else{const earn=Math.floor(pay*(SITE_CONFIG.bonus.cashbackPercent/100));u.points=u.points-sp+earn;u.earned+=earn;u.orders.unshift({no,date,lines:text,total:pay,pay:method});u.orders=u.orders.slice(0,50);saveU(u);if(earn)bonus=` Начислено ${earn} баллов.`}
+    const demoOrd={no,customer_name:String(custName||"Гость").slice(0,40),lines,total,paid:pay,pay_method:method,when_pickup:w,mins,status:"new",created_at:new Date().toISOString()};
+    adminOrders.unshift(demoOrd);adminOrders=adminOrders.slice(0,100);put("demo_orders",adminOrders);
+    liveOrderStatus[no]="new";
+    lines.forEach(l=>{const it=allMenu.find(x=>x.id===l.id);if(it&&it.stock_qty!==null&&it.stock_qty!==undefined)it.stock_qty=Math.max(0,cnt(it.stock_qty)-l.q)});
+    saveDemoMenu();
+  }
+
+  $("sum").classList.add("hidden");$("payForm").classList.add("hidden");
+  const d=$("done");d.classList.remove("hidden");
+  d.innerHTML=`<h3>Заказ №${esc(no)} принят</h3><p class="sub">Способ оплаты: ${esc(method)}.${bonus} Заберите заказ на кассе: ${esc(w)}. Статус смотрите на главной.</p><a class="btn" href="#home" style="display:block;margin-top:16px">Вернуться в меню</a>`;
+  placed=true;useP=false;order={no,mins,born:Date.now(),t0:Date.now(),el:0,speed:1,stage:0,lines:text,total:pay,live:sent};saveOrder();cart=[];saveCart();upd();renderTrack();syncTimers();
+  setTimeout(()=>{submitting=false},800)
+}
+
+/* ---------- order tracking ---------- */
+let trT=null,trSig="";
+const elapsed=()=>Math.max(0,order.el+(Date.now()-order.t0)*order.speed);
+const fmt=ms=>{const t=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")};
+let pollN=0;
+const trTick=()=>{renderTrack();if(live&&order&&order.live&&++pollN%8===0)syncTrackedOrder()};
+const startTrack=()=>{if(!trT&&order&&!document.hidden){trT=setInterval(trTick,1000);if(live&&order.live)syncTrackedOrder()}};
+const stopTrack=()=>{clearInterval(trT);trT=null};
+function stageOf(total,e){
+  const s=liveOrderStatus[order.no];
+  if(order.live&&live){return s==="cancelled"?-1:(s==="ready"||s==="done")?2:s==="cooking"?1:0}
+  if(!live&&s&&s!=="new"){return s==="cancelled"?-1:(s==="ready"||s==="done")?2:s==="cooking"?1:0}
+  return e>=total?2:(Date.now()-order.born>=6000?1:0)}
+function renderTrack(){
+  const t=$("track");
+  if(!order){t.classList.add("hidden");stopTrack();trSig="";return}
+  t.classList.remove("hidden");
+  const total=order.mins*60000,e=Math.min(elapsed(),total),st=stageOf(total,e);
+  if(st!==order.stage){if(st===2)toast("Заказ готов, можно забирать");if(st===-1)toast("Заказ отменён кафе");order.stage=st;saveOrder()}
+  const sig=order.no+"|"+st;
+  if(sig!==trSig){trSig=sig;$("trTitle").textContent="Заказ №"+order.no;$("trItems").textContent=order.lines+" · "+order.total+" ₽";
+    $("trLbl").textContent=st===-1?"отменён кафе":st===0?(order.live?"ждём подтверждения кафе":"принимаем заказ, передаём бариста"):st===1?"до готовности":"заберите на кассе";
+    [0,1,2].forEach(k=>{const el=$("s"+k);el.classList.toggle("done",st>=0&&(k<st||st===2));el.classList.toggle("act",k===st)})}
+  $("trTime").textContent=st===-1?"Отменён":st===2?"Готов":(order.live&&e>=total?"Скоро":fmt(total-e));$("trBar").style.width=(st===2?100:e/total*100)+"%";$("demo").checked=order.speed>1;$("demoBox").classList.toggle("hidden",!!order.live)}
+$("demo").onchange=e=>{if(!order)return;order.el=elapsed();order.t0=Date.now();order.speed=e.target.checked?30:1;saveOrder();renderTrack()};
+$("got").onclick=()=>{order=null;saveOrder();renderTrack()};
+
+/* ---------- Supabase Live Integration ---------- */
+async function loadMenuFromSb(){
+  if(!sb)return;
+  const{data,error}=await sb.from("menu_items").select("*").order("sort_order",{ascending:true});
+  if(error){
+    console.warn("menu_items:",error.code||"",error.message);
+    const noTable=["PGRST205","42P01","PGRST202"].includes(error.code)||/could not find the table|does not exist/i.test(error.message||"");
+    schemaMissing=noTable;netError=!noTable;$("modeNote").textContent=modeText();return}
+  schemaMissing=false;netError=false;
+  allMenu=(data||[]).map(r=>normItem(r.id,r)).filter(i=>i.n);
+  items=allMenu.length?allMenu.filter(i=>i.on):DEFAULT.slice();
+  if(fixCart()){upd();toast("Меню изменилось, корзина обновлена")}
+  buildChips();draw();showFeat();renderCart();
+  if(currentPage()==="admin")renderAdmin();
+}
+async function loadUserData(){
+  if(!sb||!sbUser){sbProfile=null;sbOrders=[];isAdmin=false;$("adminLink").classList.add("hidden");return}
+  const{data:prof}=await sb.from("profiles").select("*").eq("id",sbUser.id).maybeSingle();
+  sbProfile=prof||null;
+  isAdmin=!!(prof&&prof.role==="owner");
+  $("adminLink").classList.toggle("hidden",!isAdmin);
+  if(isAdmin)ensureAdminRealtime();
+  const{data:ords}=await sb.from("orders").select("*").eq("user_id",sbUser.id).order("created_at",{ascending:false}).limit(30);
+  sbOrders=(ords||[]).map(o=>({
+    no:o.no,
+    date:new Date(o.created_at).toLocaleDateString("ru-RU"),
+    lines:(Array.isArray(o.lines)?o.lines:[]).map(l=>l.q+"× "+l.n).join(", "),
+    total:o.paid,
+    pay:o.pay_method
+  }));
+  if(isAdmin)await loadAdminOrders();
+}
+async function loadAdminOrders(){
+  if(!sb||!isAdmin)return;
+  const{data}=await sb.from("orders").select("*").order("created_at",{ascending:false}).limit(100);
+  adminOrders=data||[];
+  adminOrders.forEach(o=>{liveOrderStatus[o.no]=o.status});
+  if(currentPage()==="admin")renderAdmin();
+}
+async function syncTrackedOrder(){
+  if(!sb||!order||!order.live)return;
+  const{data,error}=await sb.rpc("order_status",{p_no:order.no});
+  if(!error&&typeof data==="string"&&data){liveOrderStatus[order.no]=data;renderTrack()}
+}
+function modeText(){
+  if(!live)return "Автономный демо-режим: заказы, меню и панель владельца работают в этом браузере.";
+  if(schemaMissing)return "Сервер подключён, но таблицы не созданы: выполните supabase/schema.sql в SQL Editor.";
+  if(netError)return "Нет связи с сервером. Проверьте интернет и адрес проекта (supabaseUrl). Показано стартовое меню.";
+  return isAdmin?"Онлайн · вы вошли как владелец":"";
+}
+function startPolling(){
+  if(rtFallback)return;
+  rtFallback=setInterval(()=>{if(document.hidden||!sb)return;loadMenuFromSb();if(isAdmin)loadAdminOrders()},20000);
+}
+function ensureAdminRealtime(){
+  if(!sb||!isAdmin||adminCh)return;
+  try{
+    adminCh=sb.channel("admin-orders").on("postgres_changes",{event:"*",schema:"public",table:"orders"},payload=>{
+      if(payload.eventType==="INSERT"&&payload.new)toast("Новый заказ №"+payload.new.no);
+      loadAdminOrders();
+    }).subscribe();
+  }catch(e){console.warn("Realtime недоступен, включён опрос:",e.message);startPolling()}
+}
+function saveDemoMenu(){
+  put("demo_menu",allMenu);
+  items=allMenu.filter(i=>i.on);
+  buildChips();draw();showFeat();renderCart();
+}
+function initDemoAdmin(){
+  isAdmin=true;
+  $("adminLink").classList.remove("hidden");
+  $("adminLink").textContent="Панель владельца (демо)";
+  const dm=get("demo_menu");
+  if(Array.isArray(dm)&&dm.length){
+    allMenu=dm.map(r=>normItem(r.id,r)).filter(i=>i.n);
+    items=allMenu.filter(i=>i.on);
+  }else{
+    allMenu=DEFAULT.map((i,idx)=>normItem(i.id,Object.assign({on:true,o:idx,stock_qty:null},i)));
+  }
+  const doList=get("demo_orders");
+  adminOrders=Array.isArray(doList)?doList:[];
+  adminOrders.forEach(o=>{liveOrderStatus[o.no]=o.status});
+  buildChips();draw();showFeat();renderCart();
+}
+async function initLive(){
+  if(!SITE_CONFIG.supabaseUrl||!SITE_CONFIG.supabaseAnonKey){
+    initDemoAdmin();
+    $("modeNote").textContent="Автономный демо-режим: заказы, меню и панель владельца работают в этом браузере.";
+    return;
+  }
+  try{
+    const s=document.createElement("script");
+    s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.9";
+    s.onload=async()=>{
+      try{
+        sb=window.supabase.createClient(SITE_CONFIG.supabaseUrl,SITE_CONFIG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+        live=true;
+        sb.auth.onAuthStateChange((event,sess)=>{
+          setTimeout(async()=>{
+            sbUser=sess?sess.user:null;
+            if(event==="PASSWORD_RECOVERY"){go("login");setMode("recovery");return}
+            await loadUserData();
+            $("modeNote").textContent=modeText();
+            renderBanner();
+            if(currentPage()==="cabinet")renderCab();
+            if(currentPage()==="admin")renderAdmin();
+          },0);
+        });
+        const{data:{session}}=await sb.auth.getSession();
+        sbUser=session?session.user:null;
+        await Promise.all([loadMenuFromSb(),loadUserData(),syncTrackedOrder()]);
+        try{sb.channel("menu-sync").on("postgres_changes",{event:"*",schema:"public",table:"menu_items"},()=>loadMenuFromSb()).subscribe()}
+        catch(e){console.warn("Realtime недоступен, включён опрос:",e.message);startPolling()}
+        $("modeNote").textContent=modeText();
+        renderBanner();
+        if((pendingPage==="cabinet"||pendingPage==="admin")&&me())go(pendingPage,true);
+        if(order&&order.live)startTrack();
+      }catch(e){console.error(e);live=false;sb=null;$("modeNote").textContent="Автономный демо-режим (сервер недоступен)."}
+    };
+    s.onerror=()=>{$("modeNote").textContent="Автономный демо-режим (не удалось загрузить клиент базы данных)."};
+    document.head.appendChild(s);
+  }catch(e){live=false}
+}
+
+/* ---------- owner panel ---------- */
+function renderAdmin(){
+  const ok=isAdmin;$("adminGate").classList.toggle("hidden",ok||!live);$("adminUI").classList.toggle("hidden",!ok);
+  if(!live&&ok){
+    $("adminGate").classList.remove("hidden");
+    $("adminGate").textContent="Демо-режим панели владельца: заказы и правки меню сохраняются локально в этом браузере. Для реального запуска подключите Supabase в SITE_CONFIG.";
+  }
+  if(!ok){$("adminGate").classList.remove("hidden");$("adminGate").textContent="Панель доступна только владельцу. Войдите под аккаунтом с ролью owner.";return}
+  const st=o=>o.status||"new",d0=new Date();d0.setHours(0,0,0,0);
+  const today=adminOrders.filter(o=>new Date(o.created_at).getTime()>=d0.getTime()&&st(o)!=="cancelled");
+  $("stN").textContent=today.length;$("stR").textContent=today.reduce((s,o)=>s+cnt(o.paid),0)+" ₽";$("stA").textContent=adminOrders.filter(o=>["new","cooking"].includes(st(o))).length;
+  $("tOrd").classList.toggle("ghost",adminTab!=="orders");$("tMenu").classList.toggle("ghost",adminTab!=="menu");
+  $("vOrd").classList.toggle("hidden",adminTab!=="orders");$("vMenu").classList.toggle("hidden",adminTab!=="menu");
+  $("fAct").classList.toggle("on",adminFilter==="act");$("fAll").classList.toggle("on",adminFilter==="all");
+  const list=adminOrders.filter(o=>adminFilter==="all"||["new","cooking","ready"].includes(st(o)));
+  $("ordList").innerHTML=list.length?list.map(o=>{const s=st(o),tm=new Date(o.created_at).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}),
+    acts=s==="new"?[["cooking","Принять в работу"],["cancelled","Отменить"]]:s==="cooking"?[["ready","Готов"],["cancelled","Отменить"]]:s==="ready"?[["done","Выдан"]]:s==="cancelled"?[["new","Вернуть"]]:[];
+    return `<div class="ord2"><div class="row"><b>№${esc(o.no)} · ${esc(o.customer_name||"Гость")}</b><span class="badge ${esc(s)}">${esc(STAT[s]||s)}</span></div><div class="sub" style="margin:4px 0 8px">${tm} · ${esc(o.pay_method||"")} · забрать ${esc(o.when_pickup||"")}</div><div>${(Array.isArray(o.lines)?o.lines:[]).map(l=>esc(l.q)+"× "+esc(l.n)).join(", ")}</div><div class="row" style="margin-top:12px"><b>${esc(o.paid)} ₽</b><span>${acts.map(a=>`<button class="btn sm ${a[0]==="cancelled"?"ghost":""}" data-st="${a[0]}" data-no="${esc(o.no)}">${a[1]}</button>`).join(" ")}</span></div></div>`}).join(""):'<p class="sub">Заказов пока нет.</p>';
+  $("seedBox").classList.toggle("hidden",allMenu.length>0);
+  $("menuList").innerHTML=allMenu.map(i=>{const r=remaining(i.id);
+    return `<div class="arow"><div class="thumb"${bgOf(i)}>${i.img?"":esc(i.e)}</div><div><b>${esc(i.n)}</b>${i.on?"":' <span class="badge">скрыто</span>'}<div class="sub" style="margin:2px 0 6px">${esc(i.c)} · ${i.p} ₽ · ${r===null?"остаток не учитывается":"осталось "+r}</div><div class="row" style="justify-content:flex-start"><input class="sq" type="number" min="0" max="9999" placeholder="∞" value="${r===null?"":r}" aria-label="Остаток ${esc(i.n)}" style="width:92px;padding:8px 10px"><button class="btn sm ghost" data-a="stock" data-id="${esc(i.id)}">Сохранить остаток</button></div></div><div style="display:grid;gap:6px"><button class="btn sm ghost" data-a="edit" data-id="${esc(i.id)}">Изменить</button><button class="btn sm ghost" data-a="vis" data-id="${esc(i.id)}">${i.on?"Скрыть":"Показать"}</button><button class="btn sm ghost" data-a="del" data-id="${esc(i.id)}">Удалить</button></div></div>`}).join("")}
+$("tOrd").onclick=()=>{adminTab="orders";renderAdmin()};$("tMenu").onclick=()=>{adminTab="menu";renderAdmin()};
+$("fAct").onclick=()=>{adminFilter="act";renderAdmin()};$("fAll").onclick=()=>{adminFilter="all";renderAdmin()};
+async function setStatus(no,s){
+  if(live&&sb){
+    const{error}=await sb.from("orders").update({status:s}).eq("no",no);
+    if(error)toast("Не удалось изменить статус");else await loadAdminOrders();
+    return;
+  }
+  const o=adminOrders.find(x=>x.no===no);
+  if(o){o.status=s;liveOrderStatus[no]=s;put("demo_orders",adminOrders);renderAdmin();renderTrack()}
+}
+$("ordList").onclick=e=>{const b=e.target.closest("button[data-st]");if(b)setStatus(b.dataset.no,b.dataset.st)};
+async function setStock(id,raw){const v=String(raw).trim();
+  const val=v===""?null:Math.floor(Number(v));
+  if(val!==null&&(!Number.isFinite(val)||val<0||val>9999))return toast("Введите число от 0 до 9999");
+  if(live&&sb){
+    const{error}=await sb.from("menu_items").update({stock_qty:val}).eq("id",id);
+    if(error)toast("Не удалось сохранить остаток");else{toast("Остаток обновлён");await loadMenuFromSb()}
+    return;
+  }
+  const it=allMenu.find(x=>x.id===id);
+  if(it){it.stock_qty=val;saveDemoMenu();renderAdmin();toast("Остаток обновлён (демо)")}
+}
+$("menuList").onclick=async e=>{const b=e.target.closest("button[data-a]");if(!b)return;const id=b.dataset.id,it=allMenu.find(x=>x.id===id);if(!it)return;
+  if(b.dataset.a==="stock")setStock(id,b.closest(".arow").querySelector(".sq").value);
+  if(b.dataset.a==="edit")openForm(id);
+  if(b.dataset.a==="vis"){
+    if(live&&sb){const{error}=await sb.from("menu_items").update({on_sale:!it.on}).eq("id",id);if(error)toast("Не удалось изменить");else await loadMenuFromSb()}
+    else{it.on=!it.on;saveDemoMenu();renderAdmin()}
+  }
+  if(b.dataset.a==="del"&&confirm("Удалить «"+it.n+"» из меню?")){
+    if(live&&sb){const{error}=await sb.from("menu_items").delete().eq("id",id);if(error)toast("Не удалось удалить");else await loadMenuFromSb()}
+    else{allMenu=allMenu.filter(x=>x.id!==id);saveDemoMenu();renderAdmin()}
+  }};
+$("seed").onclick=async()=>{$("seed").disabled=true;
+  if(live&&sb){
+    try{const rows=DEFAULT.map((i,idx)=>({id:i.id,n:i.n,d:i.d,p:i.p,c:i.c,e:i.e,img:i.img||"",w:i.w,k:i.k,b:i.b,f:i.f,cb:i.cb,i:i.i,t:i.t,on_sale:true,stock_qty:20,sort_order:idx}));
+      const{error}=await sb.from("menu_items").upsert(rows);if(error)throw error;toast("Стартовое меню загружено");await loadMenuFromSb()}
+    catch(e){toast("Не удалось загрузить меню")}
+  }else{
+    allMenu=DEFAULT.map((i,idx)=>normItem(i.id,Object.assign({on:true,o:idx,stock_qty:20},i)));
+    saveDemoMenu();renderAdmin();toast("Стартовое меню загружено (демо)");
+  }
+  $("seed").disabled=false};
+
+/* dish form */
+let editId=null;
+function resizeImg(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=()=>rej(new Error("read"));r.onload=()=>{const im=new Image();im.onerror=()=>rej(new Error("img"));im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(new Error("blob")),"image/jpeg",.85)};im.src=r.result};r.readAsDataURL(file)})}
+function openForm(id){
+  editId=id;const it=id?allMenu.find(x=>x.id===id):null,r=it?remaining(it.id):null;formImg=it?it.img:"";
+  const cats=[...new Set(items.concat(allMenu).map(i=>i.c))];
+  $("aBody").innerHTML=`<h2>${it?"Изменить блюдо":"Новое блюдо"}</h2><div class="fg"><div class="full"><label for="fn">Название</label><input id="fn" maxlength="60"></div><div class="full"><label for="fd">Краткое описание</label><input id="fd" maxlength="120"></div><div><label for="fc">Категория</label><input id="fc" list="cl" maxlength="24"><datalist id="cl">${cats.map(c=>`<option value="${esc(c)}">`).join("")}</datalist></div><div><label for="fp">Цена, ₽</label><input id="fp" type="number" min="0" max="100000"></div><div><label for="fe">Эмодзи (если нет фото)</label><input id="fe" maxlength="8"></div><div><label for="fq">Остаток (пусто — без учёта)</label><input id="fq" type="number" min="0" max="9999"></div><div class="full" id="photoBox"><label>Фото блюда (URL или загрузка в Supabase Storage)</label><input id="fImgUrl" placeholder="https://... или images/latte.jpg" style="margin-bottom:8px"><div class="row" style="justify-content:flex-start"><div class="thumb" id="fPrev"></div><input type="file" id="fFile" accept="image/*" style="padding:10px"><button class="btn sm ghost" id="fRm" type="button">Убрать</button></div><div class="sub" id="fNote" style="font-size:.8rem"></div></div><div><label for="fw">Порция</label><input id="fw" maxlength="20" placeholder="200 мл"></div><div><label for="fk">Ккал</label><input id="fk" type="number" min="0"></div><div><label for="fb">Белки, г</label><input id="fb" type="number" min="0"></div><div><label for="ff2">Жиры, г</label><input id="ff2" type="number" min="0"></div><div><label for="fcb">Углеводы, г</label><input id="fcb" type="number" min="0"></div><div class="full"><label for="fi">Состав</label><input id="fi" maxlength="300"></div><div class="full"><label for="ft">О блюде</label><input id="ft" maxlength="200"></div></div><label class="opt"><input type="checkbox" id="fon"> Показывать в меню</label><button class="btn" id="fSave" style="width:100%;margin-top:14px">Сохранить</button>`;
+  const set=(k,v)=>{$(k).value=v===null||v===undefined?"":v};
+  set("fn",it&&it.n);set("fd",it&&it.d);set("fc",it?it.c:"Кофе");set("fp",it&&it.p);set("fe",it?it.e:"☕");set("fq",r);set("fImgUrl",formImg);set("fw",it&&it.w);set("fk",it&&it.k);set("fb",it&&it.b);set("ff2",it&&it.f);set("fcb",it&&it.cb);set("fi",it&&it.i);set("ft",it&&it.t);$("fon").checked=it?it.on:true;
+  const prev=()=>{$("fPrev").style.backgroundImage=formImg?`url('${formImg}')`:"";$("fPrev").textContent=formImg?"":"🖼"};prev();
+  $("fImgUrl").oninput=e=>{formImg=safeImgUrl(e.target.value);prev()};
+  $("fFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;$("fNote").textContent="Загружаю…";
+    try{const blob=await resizeImg(f);
+      if(live&&sb){
+        const path=`dish-${Date.now()}-${rand6().toLowerCase()}.jpg`;
+        const{error}=await sb.storage.from(SITE_CONFIG.supabaseBucket).upload(path,blob,{contentType:"image/jpeg",upsert:true});
+        if(error)throw error;
+        const{data}=sb.storage.from(SITE_CONFIG.supabaseBucket).getPublicUrl(path);
+        formImg=data.publicUrl;
+      }else{
+        formImg=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(blob)});
+      }
+      $("fImgUrl").value=formImg;$("fNote").textContent="Фото загружено";prev()}
+    catch(er){console.warn("upload:",er);$("fNote").textContent="Не удалось загрузить фото: "+((er&&er.message)||"войдите как владелец и убедитесь, что выполнен schema.sql")}};
+  $("fRm").onclick=()=>{formImg="";$("fImgUrl").value="";prev()};
+  $("fSave").onclick=saveDish;
+  $("amodal").inert=false;$("amodal").classList.add("on");lock(true,$("aClose"))}
+function closeForm(){if(!$("amodal").classList.contains("on"))return;$("amodal").classList.remove("on");$("amodal").inert=true;lock(false)}
+$("aClose").onclick=closeForm;$("amodal").onclick=e=>{if(e.target.id==="amodal")closeForm()};
+async function saveDish(){
+  const g=x=>$(x).value.trim(),num=x=>{const v=g(x);return v===""?null:Math.max(0,Number(v)||0)};
+  const n=g("fn");if(!n)return toast("Укажите название");
+  const p=Number(g("fp"));if(!Number.isFinite(p)||p<0||p>100000||g("fp")==="")return toast("Укажите цену");
+  const old=editId?allMenu.find(x=>x.id===editId):null,slug=n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,20)||"dish",id=editId||(slug+"-"+rand6().toLowerCase());
+  const qv=g("fq"),stock=qv===""?null:Math.max(0,Math.floor(Number(qv)||0));
+  const row={id,n:n.slice(0,60),d:g("fd").slice(0,120),p:Math.floor(p),c:(g("fc")||"Другое").slice(0,24),e:Array.from(g("fe")||"🍽️").slice(0,2).join(""),img:safeImgUrl(formImg)||"",w:g("fw").slice(0,20),k:num("fk"),b:num("fb"),f:num("ff2"),cb:num("fcb"),i:g("fi").slice(0,300),t:g("ft").slice(0,200),on_sale:$("fon").checked,stock_qty:stock,sort_order:old?old.o:Date.now()};
+  $("fSave").disabled=true;
+  try{
+    if(live&&sb){
+      const{error}=await sb.from("menu_items").upsert(row);
+      if(error)throw error;
+      toast("Сохранено");closeForm();await loadMenuFromSb()
+    }else{
+      const norm=normItem(id,row);
+      const idx=allMenu.findIndex(x=>x.id===id);
+      idx>=0?allMenu[idx]=norm:allMenu.push(norm);
+      saveDemoMenu();renderAdmin();toast("Сохранено (демо)");closeForm()
+    }
+  }catch(e){toast("Не удалось сохранить блюдо");$("fSave").disabled=false}}
+$("addDish").onclick=()=>openForm(null);
+
+/* ---------- routing: #home #login #cabinet #pay #admin ---------- */
+function syncTimers(){
+  if(document.hidden){stopHero();stopTrack();stopTiles();return}
+  const pg=currentPage();
+  pg==="home"?startHero():stopHero();
+  pg==="login"?startTiles():stopTiles();
+  order?startTrack():stopTrack()}
+const PAGES=new Set(["home","login","cabinet","pay","admin"]);
+let activePage="home";
+function currentPage(){return activePage}
+function go(pg,replace){
+  if(!PAGES.has(pg))pg="home";
+  if(pg==="cabinet"&&!me())pg="login";
+  activePage=pg;
+  try{if(location.hash!=="#"+pg)(replace?history.replaceState:history.pushState).call(history,null,"","#"+pg)}catch(e){}
+  show();
+}
+function show(){
+  if(activePage==="cabinet"&&!me()){activePage="login"}
+  const pg=currentPage();
+  ["home","login","cabinet","pay","admin"].forEach(k=>$("p-"+k).classList.toggle("on",k===pg));
+  if(pg!=="pay")placed=false;
+  $("bnav").classList.toggle("hidden",pg==="login");$("burger").classList.toggle("hidden",pg==="login");
+  document.querySelectorAll(".bn[data-p]").forEach(b=>b.classList.toggle("on",b.dataset.p===pg));
+  if(pg!=="home")window.scrollTo(0,0);
+  if(pg==="cabinet")renderCab();if(pg==="pay")renderPay();if(pg==="admin")renderAdmin();
+  renderBanner();renderTrack();syncTimers()}
+document.addEventListener("click",e=>{
+  const a=e.target.closest('a[href^="#"]');
+  if(!a)return;
+  const h=a.getAttribute("href").slice(1);
+  if(a.dataset.go){
+    e.preventDefault();setPanel(false);
+    if(activePage!=="home")go("home");
+    setTimeout(()=>{const el=$(a.dataset.go);el&&el.scrollIntoView({behavior:"smooth"})},40);
+    return;
+  }
+  if(PAGES.has(h)){e.preventDefault();setPanel(false);go(h)}
+});
+const syncFromUrl=()=>{const h=(location.hash||"").replace(/^#/,"");if(PAGES.has(h)&&h!==activePage)go(h,true)};
+addEventListener("popstate",syncFromUrl);addEventListener("hashchange",syncFromUrl);
+document.addEventListener("visibilitychange",()=>{syncTimers();if(!document.hidden)renderTrack()});
+setMode("login");buildChips();draw();showFeat();renderCart();upd();
+{
+  const initH=(location.hash||"").replace(/^#/,""),authReturn=/(access_token|refresh_token|type=recovery|type=signup|error_description)=/.test((location.hash||"")+(location.search||""));
+  pendingPage=PAGES.has(initH)?initH:null;
+  if(authReturn){activePage="home";show()}   // не трогаем адрес: Supabase сам прочитает токены из ссылки в письме
+  else go(PAGES.has(initH)?initH:"home",true);
+}
+initLive();
+</script>
+</body>
+</html>
